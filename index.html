@@ -1,12 +1,12 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>YOUR BRAND | Table signs and menu stands for restaurants in Mauritius</title>
+    <title style="font-family:'Malgun Gothic'">PRINTERIST | Table signs and menu stands for restaurants in Mauritius</title>
     <meta name="description" content="Laser-engraved wood and 3D-printed table numbers, QR menu stands and signs for restaurants in Mauritius. Order on WhatsApp.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
     <script>document.documentElement.classList.add('js')</script>
     <style>
@@ -14,8 +14,8 @@
         :root {
             --ink: #11232d;
             --sea: #17606e;
-            --paper: #f6f7f5;
-            --white: #fff;
+            --paper: #dce2df;
+            --white: #979f97;
             --line: #dce2df;
             --wa: #1fa855;
             --wa-dark: #178a45;
@@ -146,8 +146,28 @@
         }
 
         .logo {
+            color: #1fa855;
             font: 800 1.15rem var(--head);
-            text-decoration: none
+            text-decoration: blink;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px #c9a26b; /* Wooden glow */
+            cursor: pointer;
+        }
+        .logo::after {
+            content: ".";
+            animation: blink 0.8s infinite;
+           
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+
         }
 
         .btn-sm {
@@ -193,7 +213,7 @@
             }
 
                 .dots a.on {
-                    background: var(--sea);
+                    background: var(--wood);
                     transform: scale(1.5)
                 }
 
@@ -416,15 +436,29 @@
                 transition: none
             }
         }
+        .fall-zone {
+            width: 100%;
+            height: 300px;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+        }
+
+            .fall-zone canvas {
+                display: block;
+                width: 100%;
+                height: 100%;
+            }
     </style>
 </head>
 <body>
 
     <header>
         <div class="wrap bar-row">
-            <a class="logo" href="#top">YOUR BRAND</a>
+            <a class="logo hacker-text" href="#top" data-value="PRINTERIST">PRINTERIST</a>
             <!-- Replace 230XXXXXXXX with your number: 230 + 8 digits, no + or spaces -->
-            <a class="btn btn-wa btn-sm" href="https://wa.me/230XXXXXXXX?text=Hi%2C%20I%27m%20interested%20in%20your%20restaurant%20signs">Message</a>
+            <a class="btn btn-wa btn-sm" href="https://wa.me/23058332069?text=Hi%2C%20I%27m%20interested%20in%20your%20restaurant%20signs">Contact Me!</a>
         </div>
         <div class="progress"><i id="bar"></i></div>
     </header>
@@ -441,10 +475,10 @@
         <section class="hero" id="top">
             <div class="wrap">
                 <div>
-                    <h1 class="rv">Table numbers, menu stands and signs for your restaurant.</h1>
+                    <h1 class="rv">Table numbers, menu stands and signs for your business.</h1>
                     <p class="rv" style="--d:.12s">Laser-engraved wood and 3D-printed pieces, made in Mauritius with your name or logo.</p>
                     <div class="actions rv" style="--d:.24s">
-                        <a class="btn btn-wa" href="https://wa.me/230XXXXXXXX?text=Hi%2C%20I%27m%20interested%20in%20your%20restaurant%20signs">Message me on WhatsApp</a>
+                        <a class="btn btn-wa" href="https://wa.me/23058332069?text=Hi%2C%20I%27m%20interested%20in%20your%20restaurant%20signs">Message me on WhatsApp</a>
                         <a class="btn btn-ghost" href="#products">See prices</a>
                     </div>
                 </div>
@@ -454,8 +488,9 @@
 
         <section id="products">
             <div class="wrap">
-                <h2>What I make</h2>
+                <h2 class="hacker-text" data-value="What I make">What I make</h2>
                 <p class="lead">Every piece carries your restaurant's name or logo.</p>
+                <div class="fall-zone" id="fall-products"></div>
                 <!-- PRICES BELOW ARE PLACEHOLDERS: replace "Rs 000" with your real prices -->
                 <div class="grid">
                     <article class="card rv"><div class="thumb">Photo here</div><h3>Table numbers</h3><p>Engraved wood, any size.</p><span class="price">From Rs 000</span></article>
@@ -482,6 +517,7 @@
             <div class="wrap">
                 <h2>Recent work</h2>
                 <p class="lead">Add photos of real pieces here as you make them.</p>
+                <div class="fall-zone" id="fall-work"></div>
                 <div class="work">
                     <div class="thumb rv">Your photo</div>
                     <div class="thumb rv" style="--d:.08s">Your photo</div>
@@ -497,9 +533,9 @@
             <h2>Ready to order?</h2>
             <p style="margin-bottom:1.4rem">Send me your logo and I'll reply with a price.</p>
             <div class="actions">
-                <a class="btn btn-wa" href="https://wa.me/230XXXXXXXX?text=Hi%2C%20I%27m%20interested%20in%20your%20restaurant%20signs">Message me on WhatsApp</a>
+                <a class="btn btn-wa" href="https://wa.me/23058332069?text=Hi%2C%20I%27m%20interested%20in%20your%20restaurant%20signs">Message me on WhatsApp</a>
             </div>
-            <small>&copy; 2026 YOUR BRAND. Made in Mauritius.</small>
+            <small>&copy; 2026 Printerist. Made in Mauritius.</small>
         </div>
     </footer>
 
@@ -530,6 +566,183 @@
         });
         }, {rootMargin:'-45% 0px -45% 0px'});
         secs.forEach(s => s && so.observe(s));
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
+        const hackerLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
+
+        function runHackerEffect(element) {
+        let iterations = 0;
+        const targetText = element.dataset.value;
+
+        const interval = setInterval(() => {
+        element.innerText = targetText
+        .split("")
+        .map((letter, index) => {
+        if (letter === " ") return " ";
+        if (index < iterations) return targetText[index];
+        return hackerLetters[Math.floor(Math.random() * hackerLetters.length)];
+        })
+        .join("");
+
+        if (iterations >= targetText.length) {
+        clearInterval(interval);
+        element.innerText = targetText;
+        }
+
+        iterations += 1 / 3;
+        }, 50);
+        }
+
+        const hackerObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+        runHackerEffect(entry.target);
+        hackerObserver.unobserve(entry.target);
+        }
+        });
+        }, { threshold: 0.25 });
+
+        document.querySelectorAll(".hacker-text").forEach((element) => {
+        hackerObserver.observe(element);
+        });
+    </script>
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+          }
+        }
+    </script>
+    <script type="module">
+        import * as THREE from "three";
+        import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+        const modelFiles = [
+        "Other trials/3d models/print-1.glb",
+        "Other trials/3d models/print-2.glb",
+        "Other trials/3d models/print-3.glb",
+        "Other trials/3d models/print-4.glb",
+        "Other trials/3d models/print-5.glb"
+        ];
+
+        const loader = new GLTFLoader();
+
+        function shuffle(list) {
+        return [...list].sort(() => Math.random() - 0.5);
+        }
+
+        document.querySelectorAll(".fall-zone").forEach((zone) => {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+        camera.position.set(0, 0, 12);
+
+        const renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: false
+        });
+        renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
+        zone.appendChild(renderer.domElement);
+
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x6b3f1d, 2));
+
+        const light = new THREE.DirectionalLight(0xffffff, 3);
+        light.position.set(3, 6, 8);
+        scene.add(light);
+
+        let fallingModels = [];
+        let playing = false;
+        let startTime = 0;
+        let animationFrameId = null;
+
+        function resize() {
+        const width = zone.clientWidth;
+        const height = zone.clientHeight;
+        if (!width || !height) return;
+
+        renderer.setSize(width, height);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        }
+
+        new ResizeObserver(resize).observe(zone);
+        resize();
+
+        async function startFall() {
+        fallingModels.forEach((model) => scene.remove(model.root));
+        fallingModels = [];
+        startTime = performance.now();
+        playing = true;
+
+        if (animationFrameId === null) {
+        animationFrameId = requestAnimationFrame(animate);
+        }
+
+        const selected = shuffle(modelFiles).slice(0, 3);
+
+        for (let i = 0; i < selected.length; i++) {
+        try {
+        const gltf = await loader.loadAsync(selected[i]);
+        const root = gltf.scene;
+
+        const box = new THREE.Box3().setFromObject(root);
+        const size = box.getSize(new THREE.Vector3());
+        const maxSize = Math.max(size.x, size.y, size.z) || 1;
+
+        root.scale.setScalar(3.2 / maxSize);
+
+        const x = (i - 1) * 4.5;
+        root.position.set(x, 2.5 + Math.random() * 0.5, 0);
+        scene.add(root);
+
+        fallingModels.push({
+        root,
+        startX: x,
+        spin: i === 1 ? -1 : 1,
+        speed: 1.5 + Math.random()
+        });
+        } catch (error) {
+        console.error("Could not load model:", selected[i], error);
+        }
+        }
+        }
+
+        function animate(now) {
+        animationFrameId = null;
+        if (!playing) return;
+
+        const elapsed = (now - startTime) / 1000;
+
+        fallingModels.forEach((model) => {
+        model.root.position.y -= model.speed * 0.012;
+        model.root.position.x =
+        model.startX + Math.sin(elapsed + model.startX) * 0.5;
+
+        model.root.rotation.x += 0.006 * model.spin;
+        model.root.rotation.y += 0.009 * model.spin;
+        model.root.rotation.z += 0.005 * model.spin;
+        });
+
+        renderer.render(scene, camera);
+        animationFrameId = requestAnimationFrame(animate);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+        startFall();
+        } else {
+        playing = false;
+
+        if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+        }
+        }
+        });
+        }, { threshold: 0.3 });
+
+        observer.observe(zone);
+        });
     </script>
 </body>
 </html>
