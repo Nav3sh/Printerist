@@ -1,11 +1,535 @@
 ﻿<!DOCTYPE html>
-
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <title>what</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YOUR BRAND | Table signs and menu stands for restaurants in Mauritius</title>
+    <meta name="description" content="Laser-engraved wood and 3D-printed table numbers, QR menu stands and signs for restaurants in Mauritius. Order on WhatsApp.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add('js')</script>
+    <style>
+        /* ===== 1. DESIGN TOKENS: change colours and sizes here ===== */
+        :root {
+            --ink: #11232d;
+            --sea: #17606e;
+            --paper: #f6f7f5;
+            --white: #fff;
+            --line: #dce2df;
+            --wa: #1fa855;
+            --wa-dark: #178a45;
+            --burn: #6b3f1d;
+            --wood: #c9a26b;
+            --head: "Bricolage Grotesque",system-ui,sans-serif;
+            --body: "Figtree",system-ui,sans-serif;
+            --pad: clamp(1rem,5vw,2rem);
+            --h1: clamp(2rem,8.5vw,3.6rem);
+            --h2: clamp(1.5rem,5.5vw,2.2rem);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 4.5rem
+        }
+
+        body {
+            font-family: var(--body);
+            color: var(--ink);
+            background: var(--paper);
+            line-height: 1.55;
+            font-size: 1.0625rem
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        a {
+            color: inherit
+        }
+
+        .wrap {
+            width: min(100% - 2*var(--pad),62rem);
+            margin-inline: auto
+        }
+
+        section {
+            padding-block: clamp(3rem,10vw,5.5rem)
+        }
+
+        h1, h2, h3 {
+            font-family: var(--head);
+            line-height: 1.1;
+            letter-spacing: -.01em
+        }
+
+        h1 {
+            font-size: var(--h1);
+            font-weight: 800
+        }
+
+        h2 {
+            font-size: var(--h2);
+            font-weight: 800;
+            margin-bottom: .4rem
+        }
+
+        .lead {
+            color: #46585f;
+            max-width: 34rem
+        }
+
+        /* ===== 2. BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            min-height: 3rem;
+            padding: .7rem 1.4rem;
+            border-radius: .7rem;
+            font: 600 1rem var(--body);
+            text-decoration: none;
+            border: 2px solid transparent;
+            transition: background .2s,transform .2s
+        }
+
+            .btn:active {
+                transform: scale(.97)
+            }
+
+        .btn-wa {
+            background: var(--wa);
+            color: #fff
+        }
+
+            .btn-wa:hover {
+                background: var(--wa-dark)
+            }
+
+        .btn-ghost {
+            border-color: rgba(255,255,255,.45);
+            color: #fff
+        }
+
+            .btn-ghost:hover {
+                background: rgba(255,255,255,.1)
+            }
+
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid #ffb84d;
+            outline-offset: 3px
+        }
+
+        /* ===== 3. TOP BAR + SCROLL PROGRESS ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--ink);
+            color: #fff
+        }
+
+        .bar-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            min-height: 3.5rem
+        }
+
+        .logo {
+            font: 800 1.15rem var(--head);
+            text-decoration: none
+        }
+
+        .btn-sm {
+            min-height: 2.4rem;
+            padding: .35rem 1rem;
+            font-size: .95rem;
+            border-radius: .55rem
+        }
+
+        .progress {
+            height: 3px;
+            background: rgba(255,255,255,.15)
+        }
+
+            .progress i {
+                display: block;
+                height: 100%;
+                background: var(--wa);
+                transform: scaleX(0);
+                transform-origin: left
+            }
+
+        /* dots on the right edge (hidden below 360px wide) */
+        .dots {
+            position: fixed;
+            right: .6rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 15;
+            display: flex;
+            flex-direction: column;
+            gap: .9rem
+        }
+
+            .dots a {
+                display: block;
+                width: .7rem;
+                height: .7rem;
+                border-radius: 50%;
+                background: #b8c4c0;
+                border: 2px solid var(--paper);
+                transition: transform .3s,background .3s
+            }
+
+                .dots a.on {
+                    background: var(--sea);
+                    transform: scale(1.5)
+                }
+
+        @media (max-width:340px) {
+            .dots {
+                display: none
+            }
+        }
+
+        /* ===== 4. HERO ===== */
+        .hero {
+            background: var(--ink);
+            color: #fff;
+            padding-block: clamp(2.5rem,9vw,5rem)
+        }
+
+            .hero .wrap {
+                display: grid;
+                gap: 2rem;
+                align-items: center
+            }
+
+            .hero p {
+                color: #c3d0d4;
+                margin-top: 1rem;
+                max-width: 32rem
+            }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .8rem;
+            margin-top: 1.6rem
+        }
+        /* Placeholder sign: replace this whole div with <img src="photo.jpg" alt="..."> */
+        .plaque {
+            aspect-ratio: 4/3;
+            border-radius: 1rem;
+            background: repeating-linear-gradient(95deg,rgba(0,0,0,.05) 0 3px,transparent 3px 9px),var(--wood);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 18px 40px rgba(0,0,0,.35);
+            font: 800 clamp(4rem,22vw,8rem) var(--head);
+            color: var(--burn);
+            text-shadow: 0 1px 0 rgba(255,255,255,.25)
+        }
+
+        @media (min-width:48rem) {
+            .hero .wrap {
+                grid-template-columns: 1.1fr .9fr
+            }
+        }
+
+        /* ===== 5. PRODUCTS ===== */
+        .grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.8rem;
+            grid-template-columns: repeat(auto-fit,minmax(9.5rem,1fr))
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 1rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: .5rem
+        }
+
+        .thumb {
+            aspect-ratio: 1;
+            border-radius: .6rem;
+            background: #e8ecea;
+            display: grid;
+            place-items: center;
+            color: #7b8c88;
+            font-size: .8rem;
+            text-align: center;
+            padding: .5rem
+        }
+
+        .card h3 {
+            font-size: 1.05rem;
+            margin-top: .3rem
+        }
+
+        .card p {
+            font-size: .9rem;
+            color: #46585f
+        }
+
+        .price {
+            font-weight: 600;
+            color: var(--sea);
+            margin-top: auto
+        }
+
+        .note {
+            font-size: .9rem;
+            color: #46585f;
+            margin-top: 1.2rem
+        }
+
+        /* ===== 6. ORDER STEPS ===== */
+        .steps {
+            background: var(--white);
+            border-block: 1px solid var(--line)
+        }
+
+        ol {
+            list-style: none;
+            padding: 0;
+            margin-top: 1.8rem;
+            display: grid;
+            gap: 1rem;
+            counter-reset: s
+        }
+
+            ol li {
+                counter-increment: s;
+                display: grid;
+                grid-template-columns: 2.6rem 1fr;
+                gap: 1rem;
+                align-items: start
+            }
+
+                ol li::before {
+                    content: counter(s);
+                    display: grid;
+                    place-items: center;
+                    width: 2.6rem;
+                    height: 2.6rem;
+                    border-radius: 50%;
+                    background: var(--sea);
+                    color: #fff;
+                    font: 800 1.1rem var(--head)
+                }
+
+            ol h3 {
+                font-size: 1.1rem
+            }
+
+            ol p {
+                color: #46585f;
+                font-size: .95rem
+            }
+
+        @media (min-width:48rem) {
+            ol {
+                grid-template-columns: repeat(3,1fr)
+            }
+
+                ol li {
+                    grid-template-columns: 1fr
+                }
+        }
+
+        /* ===== 7. SAMPLE WORK ===== */
+        .work {
+            display: grid;
+            gap: .8rem;
+            margin-top: 1.8rem;
+            grid-template-columns: repeat(auto-fit,minmax(9.5rem,1fr))
+        }
+
+            .work .thumb {
+                border: 1px dashed #aab8b4
+            }
+
+        /* ===== 8. FOOTER ===== */
+        footer {
+            background: var(--ink);
+            color: #c3d0d4;
+            padding-block: 2.5rem;
+            text-align: center
+        }
+
+            footer h2 {
+                color: #fff
+            }
+
+            footer .actions {
+                justify-content: center
+            }
+
+            footer small {
+                display: block;
+                margin-top: 1.8rem;
+                font-size: .85rem;
+                opacity: .7
+            }
+
+        /* ===== 9. MOTION (only when JS is on; off if the phone asks for less motion) ===== */
+        .js .rv {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity .6s ease,transform .6s ease;
+            transition-delay: var(--d,0s)
+        }
+
+            .js .rv.in {
+                opacity: 1;
+                transform: none
+            }
+
+        @media (prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            .js .rv {
+                opacity: 1;
+                transform: none;
+                transition: none
+            }
+
+            .dots a, .btn {
+                transition: none
+            }
+        }
+    </style>
 </head>
 <body>
 
+    <header>
+        <div class="wrap bar-row">
+            <a class="logo" href="#top">YOUR BRAND</a>
+            <!-- Replace 230XXXXXXXX with your number: 230 + 8 digits, no + or spaces -->
+            <a class="btn btn-wa btn-sm" href="https://wa.me/230XXXXXXXX?text=Hi%2C%20I%27m%20interested%20in%20your%20restaurant%20signs">Message</a>
+        </div>
+        <div class="progress"><i id="bar"></i></div>
+    </header>
+
+    <nav class="dots" aria-label="Page sections">
+        <a href="#top" aria-label="Top"></a>
+        <a href="#products" aria-label="Products"></a>
+        <a href="#order" aria-label="How to order"></a>
+        <a href="#work" aria-label="Recent work"></a>
+        <a href="#contact" aria-label="Contact"></a>
+    </nav>
+
+    <main>
+        <section class="hero" id="top">
+            <div class="wrap">
+                <div>
+                    <h1 class="rv">Table numbers, menu stands and signs for your restaurant.</h1>
+                    <p class="rv" style="--d:.12s">Laser-engraved wood and 3D-printed pieces, made in Mauritius with your name or logo.</p>
+                    <div class="actions rv" style="--d:.24s">
+                        <a class="btn btn-wa" href="https://wa.me/230XXXXXXXX?text=Hi%2C%20I%27m%20interested%20in%20your%20restaurant%20signs">Message me on WhatsApp</a>
+                        <a class="btn btn-ghost" href="#products">See prices</a>
+                    </div>
+                </div>
+                <div class="plaque rv" style="--d:.2s" aria-label="Example engraved table number">12</div>
+            </div>
+        </section>
+
+        <section id="products">
+            <div class="wrap">
+                <h2>What I make</h2>
+                <p class="lead">Every piece carries your restaurant's name or logo.</p>
+                <!-- PRICES BELOW ARE PLACEHOLDERS: replace "Rs 000" with your real prices -->
+                <div class="grid">
+                    <article class="card rv"><div class="thumb">Photo here</div><h3>Table numbers</h3><p>Engraved wood, any size.</p><span class="price">From Rs 000</span></article>
+                    <article class="card rv" style="--d:.08s"><div class="thumb">Photo here</div><h3>QR menu stands</h3><p>Holds your printed QR code.</p><span class="price">From Rs 000</span></article>
+                    <article class="card rv" style="--d:.16s"><div class="thumb">Photo here</div><h3>Reserved signs</h3><p>Wood or 3D-printed.</p><span class="price">From Rs 000</span></article>
+                    <article class="card rv" style="--d:.24s"><div class="thumb">Photo here</div><h3>Logo plaques</h3><p>For your counter or wall.</p><span class="price">From Rs 000</span></article>
+                </div>
+                <p class="note">Need something else? Message me and I'll quote it.</p>
+            </div>
+        </section>
+
+        <section class="steps" id="order">
+            <div class="wrap">
+                <h2>Custom order in 3 steps</h2>
+                <ol>
+                    <li class="rv"><div><h3>Send your logo and quantity</h3><p>Message me on WhatsApp with what you need.</p></div></li>
+                    <li class="rv" style="--d:.15s"><div><h3>Approve the design and price</h3><p>I send a preview and a final price.</p></div></li>
+                    <li class="rv" style="--d:.3s"><div><h3>Receive your order</h3><p>Pick up or delivery, agreed in advance.</p></div></li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="work">
+            <div class="wrap">
+                <h2>Recent work</h2>
+                <p class="lead">Add photos of real pieces here as you make them.</p>
+                <div class="work">
+                    <div class="thumb rv">Your photo</div>
+                    <div class="thumb rv" style="--d:.08s">Your photo</div>
+                    <div class="thumb rv" style="--d:.16s">Your photo</div>
+                    <div class="thumb rv" style="--d:.24s">Your photo</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="wrap">
+            <h2>Ready to order?</h2>
+            <p style="margin-bottom:1.4rem">Send me your logo and I'll reply with a price.</p>
+            <div class="actions">
+                <a class="btn btn-wa" href="https://wa.me/230XXXXXXXX?text=Hi%2C%20I%27m%20interested%20in%20your%20restaurant%20signs">Message me on WhatsApp</a>
+            </div>
+            <small>&copy; 2026 YOUR BRAND. Made in Mauritius.</small>
+        </div>
+    </footer>
+
+    <script>
+        /* Scroll progress bar */
+        const bar = document.getElementById('bar');
+        function updateBar(){
+        const max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+        }
+        addEventListener('scroll', () => requestAnimationFrame(updateBar), {passive:true});
+        updateBar();
+
+        /* Reveal elements once when they scroll into view */
+        const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, {threshold:0.15});
+        document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+        /* Highlight the dot for the section on screen */
+        const dots = [...document.querySelectorAll('.dots a')];
+        const secs = dots.map(a => document.querySelector(a.getAttribute('href')));
+        const so = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+        if (e.isIntersecting){
+        dots.forEach(d => d.classList.toggle('on', d.getAttribute('href') === '#' + e.target.id));
+        }
+        });
+        }, {rootMargin:'-45% 0px -45% 0px'});
+        secs.forEach(s => s && so.observe(s));
+    </script>
 </body>
 </html>
