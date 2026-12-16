@@ -153,11 +153,11 @@
             text-shadow: 0 0 10px #c9a26b; /* Wooden glow */
             cursor: pointer;
         }
-        .logo::after {
-            content: ".";
-            animation: blink 0.8s infinite;
-           
-        }
+
+            .logo::after {
+                content: ".";
+                animation: blink 0.8s infinite;
+            }
 
         @keyframes blink {
             0%, 100% {
@@ -167,7 +167,6 @@
             50% {
                 opacity: 0;
             }
-
         }
 
         .btn-sm {
@@ -227,20 +226,21 @@
         .hero {
             background: var(--ink);
             color: #fff;
-            padding-block: clamp(2.5rem,9vw,5rem)
+            padding-block: clamp(2rem, 5vw, 3rem);
+            position: relative;
+            z-index: 2
         }
 
-            .hero .wrap {
-                display: grid;
-                gap: 2rem;
-                align-items: center
-            }
+        #products .wrap {
+            position: relative;
+            z-index: 5;
+        }
 
-            .hero p {
-                color: #c3d0d4;
-                margin-top: 1rem;
-                max-width: 32rem
-            }
+        .hero p {
+            color: #c3d0d4;
+            margin-top: 1rem;
+            max-width: 32rem
+        }
 
         .actions {
             display: flex;
@@ -250,7 +250,8 @@
         }
         /* Placeholder sign: replace this whole div with <img src="photo.jpg" alt="..."> */
         .plaque {
-            aspect-ratio: 4/3;
+            aspect-ratio: 16/9;
+            max-height: 220px;
             border-radius: 1rem;
             background: repeating-linear-gradient(95deg,rgba(0,0,0,.05) 0 3px,transparent 3px 9px),var(--wood);
             display: grid;
@@ -259,6 +260,31 @@
             font: 800 clamp(4rem,22vw,8rem) var(--head);
             color: var(--burn);
             text-shadow: 0 1px 0 rgba(255,255,255,.25)
+        }
+        .hero .wrap {
+            display: grid;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+            .hero .wrap > div:first-child {
+                display: flex;
+                flex-direction: column;
+            }
+
+        @media (min-width: 48rem) {
+            .hero .wrap {
+                grid-template-columns: 1.1fr .9fr;
+            }
+
+                .hero .wrap > div:first-child {
+                    min-height: 48rem;
+                }
+
+            .hero .actions {
+                margin-top: auto;
+                padding-top: 1rem;
+            }
         }
 
         @media (min-width:48rem) {
@@ -436,6 +462,7 @@
                 transition: none
             }
         }
+
         .fall-zone {
             width: 100%;
             height: 300px;
@@ -445,18 +472,197 @@
             background: transparent;
         }
 
-            .fall-zone canvas {
+            .fall-zone img {
                 display: block;
                 width: 100%;
                 height: 100%;
+                object-fit: contain;
+                object-position: center;
             }
+
+        /* Animation frame: hangs just below the hero, centred */
+        .hero .fall-bridge {
+            position: absolute;
+            top: calc(100% - 160px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(60vw, 320px);
+            height: 500px;
+            margin: 0;
+            overflow: visible;
+            z-index: 5;
+            pointer-events: none;
+        }
+        :root {
+            --warm: #efe8dc;
+            --cool: #e8edf0;
+        }
+
+        .wood {
+            background: linear-gradient(rgba(120,85,50,.45), rgba(120,85,50,.45)), url("Other%20trials/Images/Plywood%20texture.jpeg") center / cover;
+        }
+
+        section.plastic {
+            background: repeating-linear-gradient(0deg, rgba(17,35,45,.05) 0 1px, transparent 1px 4px), var(--cool);
+        }
+
+        .blend {
+            height: 140px;
+            background: linear-gradient(var(--warm), var(--cool));
+        }
+        .picker {
+            margin-top: 1.5rem;
+        }
+
+        .reel {
+            position: relative;
+            height: 13rem;
+            perspective: 600px;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent);
+            mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent);
+        }
+
+        .item {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 3rem;
+            margin-top: -1.5rem;
+            background: none;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+            text-align: left;
+            font: 800 clamp(1.7rem, 7.5vw, 2.8rem)/1 var(--head);
+            color: transparent;
+            -webkit-text-stroke: 1.5px var(--ink);
+            transform: translateY(calc(var(--o, 0) * 3.4rem)) rotateX(calc(var(--o, 0) * -30deg)) scale(calc(1 - var(--a, 0) * .1));
+            opacity: calc(1 - var(--a, 0) * .4);
+            transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .7s, color .5s;
+        }
+
+            .item.on {
+                color: var(--ink);
+                -webkit-text-stroke: 0;
+            }
+
+        .pbar {
+            height: 3px;
+            background: rgba(17, 35, 45, .15);
+            margin-top: 1rem;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+            .pbar i {
+                display: block;
+                height: 100%;
+                background: var(--ink);
+                transform: scaleX(0);
+                transform-origin: left;
+                animation: pfill 7s linear forwards;
+            }
+
+        @keyframes pfill {
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        .pinfo {
+            margin-top: 1rem;
+            min-height: 3.2em;
+            max-width: 32rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pbar i {
+                animation: none;
+            }
+
+            .item {
+                transition: none;
+            }
+        }
+        #changing-word {
+            display: inline-block;
+            position: relative;
+            color: #fff;
+            -webkit-text-stroke: 1px var(--ink);
+        }
+
+            #changing-word::after {
+                content: attr(data-word);
+                position: absolute;
+                inset: 0;
+                color: #2d7652;
+                -webkit-text-stroke: 1px var(--ink);
+                clip-path: inset(100% 0 0);
+                white-space: nowrap;
+            }
+
+            #changing-word.run {
+                animation: word-enter .45s ease both;
+            }
+
+                #changing-word.run::after {
+                    animation: fill-word 7s linear forwards;
+                }
+
+        @keyframes fill-word {
+            to {
+                clip-path: inset(0 0 0);
+            }
+        }
+
+        @keyframes word-enter {
+            from {
+                opacity: 0;
+                transform: translateY(.35em);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        #products .lead {
+            font-size: 1.2rem;
+            font-weight: 400;
+            max-width: 20rem;
+            line-height: 1.5;
+        }
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+        }
+
+        .logo-spin {
+            width: 3rem;
+            height: 3rem;
+            object-fit: contain;
+            flex: none;
+        }
+        .hero-animation {
+            display: block;
+            width: min(14rem, 60vw);
+            max-height: 7rem;
+            object-fit: contain;
+            object-position: left center;
+            margin: 1.25rem 0 .25rem;
+        }
     </style>
 </head>
 <body>
 
     <header>
         <div class="wrap bar-row">
-            <a class="logo hacker-text" href="#top" data-value="PRINTERIST">PRINTERIST</a>
+            <a class="logo" href="#top" aria-label="Printerist home">
+                <span class="hacker-text" data-value="PRINTERIST">PRINTERIST</span>
+            </a>
             <!-- Replace 230XXXXXXXX with your number: 230 + 8 digits, no + or spaces -->
             <a class="btn btn-wa btn-sm" href="https://wa.me/23058332069?text=Hi%2C%20I%27m%20interested%20in%20your%20restaurant%20signs">Contact Me!</a>
         </div>
@@ -477,20 +683,25 @@
                 <div>
                     <h1 class="rv">Table numbers, menu stands and signs for your business.</h1>
                     <p class="rv" style="--d:.12s">Laser-engraved wood and 3D-printed pieces, made in Mauritius with your name or logo.</p>
+                    <img class="hero-animation"
+                         src="Other%20trials/Animation/Mauritian%20Craft.webp"
+                         alt="Mauritian Craft">
                     <div class="actions rv" style="--d:.24s">
                         <a class="btn btn-wa" href="https://wa.me/23058332069?text=Hi%2C%20I%27m%20interested%20in%20your%20restaurant%20signs">Message me on WhatsApp</a>
                         <a class="btn btn-ghost" href="#products">See prices</a>
                     </div>
                 </div>
                 <div class="plaque rv" style="--d:.2s" aria-label="Example engraved table number">12</div>
+                <div class="fall-zone fall-bridge" id="fall-products"></div>
             </div>
         </section>
 
-        <section id="products">
+        <section id="products" class="wood">
             <div class="wrap">
-                <h2 class="hacker-text" data-value="What I make">What I make</h2>
-                <p class="lead">Every piece carries your restaurant's name or logo.</p>
-                <div class="fall-zone" id="fall-products"></div>
+                <h2 id="reelhead">What I <span id="changing-word" data-word="can">can</span> make</h2>
+                <p class="lead">Custom signs, stands, and much more for your business.</p>
+
+
                 <!-- PRICES BELOW ARE PLACEHOLDERS: replace "Rs 000" with your real prices -->
                 <div class="grid">
                     <article class="card rv"><div class="thumb">Photo here</div><h3>Table numbers</h3><p>Engraved wood, any size.</p><span class="price">From Rs 000</span></article>
@@ -502,7 +713,7 @@
             </div>
         </section>
 
-        <section class="steps" id="order">
+        <section class="steps plastic" id="order">
             <div class="wrap">
                 <h2>Custom order in 3 steps</h2>
                 <ol>
@@ -513,16 +724,21 @@
             </div>
         </section>
 
-        <section id="work">
+        <section id="work" class="plastic">
             <div class="wrap">
                 <h2>Recent work</h2>
                 <p class="lead">Add photos of real pieces here as you make them.</p>
-                <div class="fall-zone" id="fall-work"></div>
-                <div class="work">
-                    <div class="thumb rv">Your photo</div>
-                    <div class="thumb rv" style="--d:.08s">Your photo</div>
-                    <div class="thumb rv" style="--d:.16s">Your photo</div>
-                    <div class="thumb rv" style="--d:.24s">Your photo</div>
+                <div class="picker" id="work-picker">
+                    <div class="reel">
+                        <button class="item" type="button">Project 1</button>
+                        <button class="item" type="button">Project 2</button>
+                        <button class="item" type="button">Project 3</button>
+                        <button class="item" type="button">Project 4</button>
+                        <button class="item" type="button">Project 5</button>
+                        <button class="item" type="button">Project 6</button>
+                    </div>
+                    <div class="pbar"><i id="work-pfill"></i></div>
+                    <p class="pinfo" id="work-pinfo">Add details about Project 1 here.</p>
                 </div>
             </div>
         </section>
@@ -605,144 +821,100 @@
         hackerObserver.observe(element);
         });
     </script>
-    <script type="importmap">
-        {
-          "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
-            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
-          }
-        }
-    </script>
-    <script type="module">
-        import * as THREE from "three";
-        import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-
-        const modelFiles = [
-        "Other trials/3d models/print-1.glb",
-        "Other trials/3d models/print-2.glb",
-        "Other trials/3d models/print-3.glb",
-        "Other trials/3d models/print-4.glb",
-        "Other trials/3d models/print-5.glb"
+    <script>
+        const fallAnimations = [
+        "Other trials/Animation/Animation1.webp"
         ];
 
-        const loader = new GLTFLoader();
-
-        function shuffle(list) {
-        return [...list].sort(() => Math.random() - 0.5);
-        }
-
         document.querySelectorAll(".fall-zone").forEach((zone) => {
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-        camera.position.set(0, 0, 12);
-
-        const renderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: false
-        });
-        renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
-        zone.appendChild(renderer.domElement);
-
-        scene.add(new THREE.HemisphereLight(0xffffff, 0x6b3f1d, 2));
-
-        const light = new THREE.DirectionalLight(0xffffff, 3);
-        light.position.set(3, 6, 8);
-        scene.add(light);
-
-        let fallingModels = [];
-        let playing = false;
-        let startTime = 0;
-        let animationFrameId = null;
-
-        function resize() {
-        const width = zone.clientWidth;
-        const height = zone.clientHeight;
-        if (!width || !height) return;
-
-        renderer.setSize(width, height);
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
-        }
-
-        new ResizeObserver(resize).observe(zone);
-        resize();
-
-        async function startFall() {
-        fallingModels.forEach((model) => scene.remove(model.root));
-        fallingModels = [];
-        startTime = performance.now();
-        playing = true;
-
-        if (animationFrameId === null) {
-        animationFrameId = requestAnimationFrame(animate);
-        }
-
-        const selected = shuffle(modelFiles).slice(0, 3);
-
-        for (let i = 0; i < selected.length; i++) {
-        try {
-        const gltf = await loader.loadAsync(selected[i]);
-        const root = gltf.scene;
-
-        const box = new THREE.Box3().setFromObject(root);
-        const size = box.getSize(new THREE.Vector3());
-        const maxSize = Math.max(size.x, size.y, size.z) || 1;
-
-        root.scale.setScalar(3.2 / maxSize);
-
-        const x = (i - 1) * 4.5;
-        root.position.set(x, 2.5 + Math.random() * 0.5, 0);
-        scene.add(root);
-
-        fallingModels.push({
-        root,
-        startX: x,
-        spin: i === 1 ? -1 : 1,
-        speed: 1.5 + Math.random()
-        });
-        } catch (error) {
-        console.error("Could not load model:", selected[i], error);
-        }
-        }
-        }
-
-        function animate(now) {
-        animationFrameId = null;
-        if (!playing) return;
-
-        const elapsed = (now - startTime) / 1000;
-
-        fallingModels.forEach((model) => {
-        model.root.position.y -= model.speed * 0.012;
-        model.root.position.x =
-        model.startX + Math.sin(elapsed + model.startX) * 0.5;
-
-        model.root.rotation.x += 0.006 * model.spin;
-        model.root.rotation.y += 0.009 * model.spin;
-        model.root.rotation.z += 0.005 * model.spin;
-        });
-
-        renderer.render(scene, camera);
-        animationFrameId = requestAnimationFrame(animate);
-        }
+        let animationImage = null;
 
         const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-        startFall();
-        } else {
-        playing = false;
-
-        if (animationFrameId !== null) {
-        cancelAnimationFrame(animationFrameId);
-        animationFrameId = null;
-        }
+        if (entry.isIntersecting && !animationImage) {
+        const file = fallAnimations[Math.floor(Math.random() * fallAnimations.length)];
+        animationImage = document.createElement("img");
+        animationImage.src = encodeURI(file);
+        animationImage.alt = "";
+        animationImage.setAttribute("aria-hidden", "true");
+        zone.appendChild(animationImage);
+        } else if (!entry.isIntersecting && animationImage) {
+        animationImage.remove();
+        animationImage = null;
         }
         });
         }, { threshold: 0.3 });
 
         observer.observe(zone);
         });
+    </script>
+    <script>
+        (() => {
+        const picker = document.getElementById("work-picker");
+        const items = [...picker.querySelectorAll(".item")];
+        const fill = document.getElementById("work-pfill");
+        const info = document.getElementById("work-pinfo");
+
+        const descriptions = [
+        "Add details about Project 1 here.",
+        "Add details about Project 2 here.",
+        "Add details about Project 3 here.",
+        "Add details about Project 4 here.",
+        "Add details about Project 5 here.",
+        "Add details about Project 6 here."
+        ];
+
+        let current = 0;
+        let timer;
+
+        function show(index) {
+        current = (index + items.length) % items.length;
+
+        items.forEach((item, i) => {
+        let offset = i - current;
+        if (offset > items.length / 2) offset -= items.length;
+        if (offset < -items.length / 2) offset += items.length;
+
+        item.style.setProperty("--o", offset);
+        item.style.setProperty("--a", Math.abs(offset));
+        item.classList.toggle("on", offset === 0);
+        });
+
+        info.textContent = descriptions[current];
+
+        fill.style.animation = "none";
+        fill.offsetWidth;
+        fill.style.animation = "";
+
+        clearTimeout(timer);
+        timer = setTimeout(() => show(current + 1), 7000);
+        }
+
+        items.forEach((item, index) => {
+        item.addEventListener("click", () => show(index));
+        });
+
+        show(0);
+        })();
+    </script>
+    <script>
+        (() => {
+        const word = document.getElementById("changing-word");
+        const words = ["can", "help", "could", "am here to"];
+        let index = 0;
+
+        function showNextWord() {
+            word.classList.remove("run");
+            index = (index + 1) % words.length;
+            word.textContent = words[index];
+            word.dataset.word = words[index];
+            void word.offsetWidth;
+            word.classList.add("run");
+        }
+
+        word.classList.add("run");
+        setInterval(showNextWord, 7000);
+        })();
     </script>
 </body>
 </html>
